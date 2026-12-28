@@ -1,0 +1,51 @@
+{
+  "name": "floating-isles-storybook",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node offline.mjs",
+    "preview": "vite preview",
+    "android": "npm run build && cap sync android",
+    "desktop:build": "npm run build && electron-builder --win portable"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.4",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.4",
+    "@capacitor/core": "^6.2.4",
+    "@capacitor/filesystem": "^6.0.4",
+    "@capacitor/share": "^6.0.4"
+  },
+  "main": "electron/main.cjs",
+  "build": {
+    "appId": "com.maisui.homewardglow",
+    "productName": "微光归途",
+    "directories": {
+      "output": "release-desktop"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "build/icon.ico",
+      "!node_modules/**",
+      "!android/**"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "portable"
+      ]
+    },
+    "portable": {
+      "artifactName": "微光归途.exe"
+    }
+  },
+  "version": "1.0.0"
+}

@@ -1,0 +1,34 @@
+# 微光归途 · HOMEWARD GLOW
+
+一款可以亲手点亮的有声水彩绘本。
+
+小旅人麦穗提着一盏麦苞风灯，擦亮停摆的钟楼，在雨夜茶亭温一壶茶，拾星修好灯塔，陪一株向日葵等到春天。等她走进星下麦田，沿途送出去的微光，也照亮了她回家的路。
+
+## 下载游玩
+
+[在 itch.io 在线游玩](https://ear-of-wheat.itch.io/homeward-glow)
+
+- [Windows 便携版（x64）](https://github.com/Ear-Of-Wheat/homeward-glow/releases/latest/download/HomewardGlow-Windows-x64.exe)
+- [Android 版（APK）](https://github.com/Ear-Of-Wheat/homeward-glow/releases/latest/download/HomewardGlow-Android.apk)
+- [版本记录与全部安装包](https://github.com/Ear-Of-Wheat/homeward-glow/releases)
+
+Windows 版双击运行，按 F11 切换全屏。Android 版为横屏体验。
+
+## 五幕旅程
+
+晨雾旧钟楼 · 雨夜檐下茶亭 · 潮落星光灯塔 · 沉睡玻璃花房 · 归途 · 星下麦田。每幕结束后可以在「旅人明信片册」里回看并保存纪念明信片。
+
+## 本地运行与构建
+
+使用 Node.js 22 或更新的偶数主版本。
+
+```powershell
+npm ci
+npm run dev
+```
+
+- 网页构建运行 `npm run build`，产物在 `dist/`。
+- Windows 便携版运行 `npm run desktop:build`，产物在 `release-desktop/`。
+- Android 构建参见 [APK 打包说明](README_BUILD_APK.md)。
+
+制作人 · 麦穗

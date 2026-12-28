@@ -1,0 +1,16 @@
+/node_modules/
+/dist/
+/release-desktop/
+/itch_release/
+/.env
+/.env.*
+/.npmrc
+*.exe
+*.apk
+*.aab
+*.jks
+*.keystore
+*.pem
+*.pfx
+/android/local.properties
+/android/app/google-services.json

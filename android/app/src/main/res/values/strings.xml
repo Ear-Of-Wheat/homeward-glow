@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">微光归途</string>
+    <string name="title_activity_main">微光归途</string>
+    <string name="package_name">com.maisui.floatingisles</string>
+    <string name="custom_url_scheme">com.maisui.floatingisles</string>
+</resources>
