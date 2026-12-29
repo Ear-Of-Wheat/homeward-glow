@@ -67,8 +67,8 @@ output:not(:empty),output.verse:not(:empty){bottom:calc(3% + var(--sb));max-widt
 #memories button{display:block;width:100%;padding:12px;border-top:1px solid #c5a47166;color:#79532e}
 #memories button:disabled{opacity:.45}
 #memories *{touch-action:pan-y}
-#postcard .actions button{padding-inline:clamp(6px,2vw,20px)}
-@media(max-width:480px){#place{top:calc(var(--st) + 68px)}#album{right:5px;font-size:12px}#postcard .actions{gap:2px}#postcard .actions button{font-size:14px}}
+:is(#postcard,#teaPost,#seaPost,#gardenPost) .actions button{padding-inline:clamp(6px,2vw,20px)}
+@media(max-width:480px){#place{top:calc(var(--st) + 68px)}#album{right:5px;font-size:12px}:is(#postcard,#teaPost,#seaPost,#gardenPost) .actions{gap:2px}:is(#postcard,#teaPost,#seaPost,#gardenPost) .actions button{font-size:14px}}
 @media(max-height:490px){#memories img{display:none}#memories{padding:12px}#memories p{font-size:14px}}
 #sceneAtmosphere{
  display:none;position:fixed;inset:0;overflow:hidden;z-index:1;pointer-events:none;

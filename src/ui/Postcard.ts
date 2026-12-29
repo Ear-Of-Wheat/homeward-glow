@@ -172,18 +172,18 @@ export function openPostcardDeck(){
   const entry=[...deck.entries()].sort(([a],[b])=>a-b).find(([,card])=>card.available())
   entry?.[1].open(true)
 }
-export function postcards(images:Art,turn:()=>void,notify:(message:string)=>void,next?:()=>void,third=false,fourth=false,finale?:{wish:()=>string}){
-  const second=!next&&!third&&!fourth&&!finale
-  const chapter=finale?5:fourth?4:third?3:second?2:1
+export function postcards(images:Art,turn:()=>void,notify:(message:string)=>void,{chapter,next,wish:readWish}:{chapter:1|2|3|4|5,next?:{label:string,go:()=>void},wish?:()=>string}){
+  const second=chapter===2,third=chapter===3,fourth=chapter===4,finale=chapter===5
   const key=finale?'maisui.chapter5.v1':fourth?'maisui.chapter4.v1':third?'maisui.chapter3.v1':second?'maisui.chapter2.v1':firstKey
   const title=finale?finaleTitle:fourth?gardenTitle:third?'第三幕 · 潮落星光灯塔':second?'第二幕 · 雨夜檐下茶亭':firstTitle
   const filename=finale?'微光归途_第五幕_星下麦田_明信片.png':fourth?'微光归途_第四幕_沉睡玻璃花房_明信片.png':third?'微光归途_第三幕_潮落星光灯塔_明信片.png':second?'微光归途_第二幕_雨夜檐下茶亭_明信片.png':firstFile
   const modal=document.createElement('dialog')
   modal.id=finale?'finalPost':fourth?'gardenPost':third?'seaPost':second?'teaPost':'postcard';modal.className='postcard';modal.setAttribute('aria-label','旅人明信片册')
   modal.innerHTML='<div class="caption"></div><button class="sheet" aria-label="翻转明信片"></button><div class="actions"><button>翻面</button><button>保存明信片</button><button>收起</button></div><div role="status"></div>'
-  if(next){
-    const go=document.createElement('button');go.textContent='去茶亭'
-    go.onclick=()=>{modal.close();next()}
+  const go=next?document.createElement('button'):undefined
+  if(go&&next){
+    go.textContent=next.label;go.hidden=true
+    go.onclick=()=>{modal.close();next.go()}
     modal.querySelector('.actions')!.append(go)
   }
   document.body.append(modal)
@@ -197,10 +197,11 @@ export function postcards(images:Art,turn:()=>void,notify:(message:string)=>void
     }catch{persistent=false}
   }
   let lastWish:string|undefined
-  function open(browse=false){
+  function open(browse=false,settled=false){
     read()
     if(!date){notify('旅人明信片册 · 尚未收到明信片');return}
-    const wish=finale?.wish()
+    if(go)go.hidden=chapter!==1&&!settled
+    const wish=readWish?.()
     if(!art||wish!==lastWish){
       lastWish=wish
       file=undefined
@@ -269,7 +270,7 @@ export function postcards(images:Art,turn:()=>void,notify:(message:string)=>void
         localStorage.setItem(key,JSON.stringify({first:date,completed:chapter,gift:finale?'金色麦穗星环':fourth?'金色向日葵徽章':third?'海声贝壳':second?'压花茶花书签':'微光羽毛',postcard:true}))
         persistent=true
       }catch{persistent=false}
-      if(Number.isFinite(delay))timer=window.setTimeout(open,delay)
+      if(Number.isFinite(delay))timer=window.setTimeout(()=>open(false,true),delay)
     },
     cancel(){clearTimeout(timer);modal.close()}
   }

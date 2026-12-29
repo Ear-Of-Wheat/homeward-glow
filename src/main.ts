@@ -222,7 +222,7 @@ function remember(n:number){
   audio.engine?.preview(-1)
   try{localStorage.setItem('maisui.latest',String(n))}catch{}
 }
-const cards=postcards(images,()=>audio.engine?.turn(),tell,enterTea)
+const cards=postcards(images,()=>audio.engine?.turn(),tell,{chapter:1,next:{label:'去茶亭',go:enterTea}})
 function enterFinale(resume=false){
   unlock();remember(5);resetClock();tell('');menu.hidden=poem.hidden=true;hud.hidden=false
   finale.enter(resume)
@@ -276,11 +276,11 @@ const bag=document.createElement('div')
 bag.id='bag';bag.title='旅人行囊'
 bag.innerHTML='<svg viewBox="0 0 24 24"><path d="M9 6V4Q12 1 15 4V6M5 11Q5 6 9 6H15Q19 6 19 11V20H5ZM5 12Q12 16 19 12M12 13V16"/></svg>'
 hud.append(bag)
-const teaScene=chapterTwo(images,audio,cards,tell)
+const teaScene=chapterTwo(images,audio,cards,tell,()=>{teaScene.leave();enterSea(true)})
 const place=document.querySelector<HTMLElement>('#place')!
 const clockTitle='第一幕 · 晨雾旧钟楼'
-const sea=lighthouse(images,audio,tell)
-const garden=conservatory(images,audio,tell)
+const sea=lighthouse(images,audio,tell,()=>{sea.leave();enterGarden(true)})
+const garden=conservatory(images,audio,tell,()=>{garden.leave();enterFinale(true)})
 const finale=homeward(images,audio,tell,returnHome)
 const now=()=>performance.now()/1000
 const unit=(v:number)=>Math.min(1,Math.max(0,v))

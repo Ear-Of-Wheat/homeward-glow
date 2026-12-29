@@ -20,10 +20,10 @@ const clamp=(p:number,min=0,max=1)=>Math.max(min,Math.min(max,p))
 const mix=(a:number,b:number,p:number)=>a+(b-a)*p
 const ease=(p:number)=>clamp(p)**2*(3-2*clamp(p))
 const distance=(x:number,y:number,a:number,b:number)=>Math.hypot(x-a,y-b)
-export function chapterTwo(base:Awaited<ReturnType<typeof loadAssets>>,audio:AudioManager,first:ReturnType<typeof postcards>,notify:(s:string)=>void){
+export function chapterTwo(base:Awaited<ReturnType<typeof loadAssets>>,audio:AudioManager,first:ReturnType<typeof postcards>,notify:(s:string)=>void,nextChapter:()=>void){
  const art={...base}
  const loaded=loadAssets(assets,'chapter2').then(img=>Object.assign(art,img))
- const cards=postcards(art,()=>audio.engine?.turn(),notify)
+ const cards=postcards(art,()=>audio.engine?.turn(),notify,{chapter:2,next:{label:'去灯塔',go:nextChapter}})
  const canvas=document.createElement('canvas')
  canvas.id='rain';canvas.hidden=true
  document.body.append(canvas)

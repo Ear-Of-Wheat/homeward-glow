@@ -46,10 +46,10 @@ export function seaMist(c:CanvasRenderingContext2D,w:number,h:number,t:number,fu
  }
  c.restore()
 }
-export function lighthouse(base:Art,audio:AudioManager,notify:(s:string)=>void){
+export function lighthouse(base:Art,audio:AudioManager,notify:(s:string)=>void,nextChapter:()=>void){
  const reservoir=loadReservoir()
  const art={...base},ready=loadAssets(assets,'chapter3').then(a=>Object.assign(art,a))
- const card=postcards(art,()=>audio.engine?.turn(),notify,undefined,true)
+ const card=postcards(art,()=>audio.engine?.turn(),notify,{chapter:3,next:{label:'去花房',go:nextChapter}})
  const canvas=document.createElement('canvas');canvas.id='ocean';canvas.hidden=true
  const c=canvas.getContext('2d')!
  const rack=document.createElement('div');rack.id='tools'

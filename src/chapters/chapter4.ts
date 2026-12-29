@@ -52,9 +52,9 @@ export function gardenPollen(c:CanvasRenderingContext2D,w:number,h:number,t:numb
  }
  c.restore()
 }
-export function conservatory(base:Art,audio:AudioManager,notify:(message:string)=>void){
+export function conservatory(base:Art,audio:AudioManager,notify:(message:string)=>void,nextChapter:()=>void){
  const art={...base},ready=loadAssets(assets,'chapter4').then(images=>Object.assign(art,images))
- const postcard=postcards(art,()=>audio.engine?.turn(),notify,undefined,false,true)
+ const postcard=postcards(art,()=>audio.engine?.turn(),notify,{chapter:4,next:{label:'去麦田',go:nextChapter}})
  const canvas=document.createElement('canvas');canvas.id='garden';canvas.hidden=true
  const c=canvas.getContext('2d')!
  const rack=document.createElement('div');rack.id='gardenTools';rack.hidden=true
@@ -360,7 +360,7 @@ export function conservatory(base:Art,audio:AudioManager,notify:(message:string)
    }
    for(const e of exits[r]){
      halo(...e.p,.051,.6+.23*Math.sin(t*2))
-     text(e.room===1?'›':e.room===0?'⌄':'›',e.p[0],e.p[1]+.014,.051)
+     text(e.room===3?'⌃':e.room===0?'⌄':'›',e.p[0],e.p[1]+.014,.051)
    }
    for(const spot of renderTargets){
      if(spot.action==='walk')continue

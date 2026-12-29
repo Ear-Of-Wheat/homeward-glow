@@ -52,7 +52,7 @@ export function homeward(base:Art,audio:AudioManager,notify:(s:string)=>void,bac
    loadAssets([tokens[2]],'chapter3'),loadAssets([tokens[3]],'chapter4'),
  ]).then(list=>Object.assign(art,...list))
  let state=stateDefaults()
- const card=postcards(art,()=>audio.engine?.turn(),notify,undefined,false,false,{wish:()=>readFinishedWish()})
+ const card=postcards(art,()=>audio.engine?.turn(),notify,{chapter:5,wish:readFinishedWish})
  const canvas=document.createElement('canvas');canvas.id='homeward';canvas.hidden=true
  const c=canvas.getContext('2d')!
  const rack=document.createElement('div');rack.id='homeTokens';rack.hidden=true
